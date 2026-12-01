@@ -1,17 +1,29 @@
 package school.sptech;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import school.sptech.dao.MidiaDAO;
+import school.sptech.model.*;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        MidiaDAO dao = new MidiaDAO();
+
+        try {
+            dao.cadastrar(new Filme("Interestelar", "Ficção Científica", 2014,
+                    8.7, "Exploradores viajam por um buraco de minhoca.", 169, "Christopher Nolan"));
+            dao.cadastrar(new Serie("Breaking Bad", "Drama", 2008,
+                    9.5, "Um professor vira fabricante de drogas.", 5, 62, StatusSerie.FINALIZADA));
+
+            System.out.println("--- Todas ---");
+            for (Midia m : dao.listarTodas()) {
+                System.out.println(m);
+            }
+
+            System.out.println("--- Busca por 'drama' ---");
+            for (Midia m : dao.buscar("drama")) {
+                System.out.println(m);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
