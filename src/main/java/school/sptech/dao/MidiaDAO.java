@@ -83,6 +83,16 @@ public class MidiaDAO {
         return executarConsulta(sql, "%" + termo + "%");
     }
 
+    public void excluir(Integer id) throws SQLException {
+        // As tabelas filhas são apagadas junto, por causa do ON DELETE CASCADE
+        String sql = "DELETE FROM midia WHERE id = ?";
+        try (Connection conn = ConexaoBD.getConexao();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }
+    }
+
     private List<Midia> executarConsulta(String sql, String termo) throws SQLException {
         List<Midia> lista = new ArrayList<>();
 

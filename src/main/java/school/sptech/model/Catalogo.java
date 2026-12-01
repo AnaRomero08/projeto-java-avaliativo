@@ -1,26 +1,51 @@
 package school.sptech.model;
 
+import school.sptech.dao.MidiaDAO;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Catalogo {
     private String nome;
     private List<Midia> midias = new ArrayList<>();
+    private MidiaDAO dao = new MidiaDAO();
 
     public Catalogo(String nome) {
         this.nome = nome;
     }
 
-    public void adicionarMidia(Midia m) {
+    // Carrega tudo do banco para a lista em memória
+    public void carregarDoBanco() throws SQLException {
+        midias = dao.listarTodas();
+    }
+
+    // Salva no banco e, se deu certo, adiciona na lista
+    public void adicionarMidia(Midia m) throws SQLException {
+        dao.cadastrar(m);
         midias.add(m);
     }
 
-    public void removerMidia(Integer id) {
+    public void removerMidia(Integer id) throws SQLException {
+        dao.excluir(id);
         midias.removeIf(m -> m.getId() != null && m.getId().equals(id));
     }
 
     public List<Midia> listarTodas() {
         return new ArrayList<>(midias);
+    }
+
+    // Busca única por título OU gênero (usada pelo campo de busca da tela)
+    public List<Midia> buscar(String termo) {
+        List<Midia> resultado = new ArrayList<>();
+        String t = termo.toLowerCase();
+        for (Midia m : midias) {
+            if (m.getTitulo().toLowerCase().contains(t)
+                    || m.getGenero().toLowerCase().contains(t)) {
+                resultado.add(m);
+            }
+        }
+        return resultado;
     }
 
     public List<Midia> buscarPorTitulo(String titulo) {
