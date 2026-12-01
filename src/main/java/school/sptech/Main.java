@@ -1,6 +1,9 @@
 package school.sptech;
 
-import school.sptech.model.*;
+import school.sptech.model.Catalogo;
+import school.sptech.view.TelaPrincipal;
+
+import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -8,13 +11,10 @@ public class Main {
             Catalogo catalogo = new Catalogo("Meu Catálogo");
             catalogo.carregarDoBanco();
 
-            for (Midia m : catalogo.listarTodas()) {
-                System.out.println(m);
-            }
-            System.out.println("Nota média: " + catalogo.calcularNotaMedia());
-            System.out.println("Busca 'ficção': " + catalogo.buscar("ficção"));
+            SwingUtilities.invokeLater(() -> new TelaPrincipal(catalogo).setVisible(true));
         } catch (Exception e) {
-            e.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                    "Não foi possível conectar ao banco: " + e.getMessage());
         }
     }
 }
